@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1014"><title>FIT30 | تمرین هوشمند</title>
+<style>
+:root{--bg:#0b1014;--card:#151d23;--card2:#1d282f;--line:#2b3942;--green:#57f29a;--text:#f4f8fa;--muted:#91a1ac;--orange:#ffb65c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 16px 110px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:1px;color:var(--green)}.chip{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:var(--muted);font-size:12px}
+h1{font-size:27px;margin:22px 0 6px}h2{font-size:19px;margin:0}p{color:var(--muted);line-height:1.65}.hero{padding:20px;border-radius:22px;background:radial-gradient(circle at 85% 0,#294b3b,#162129 60%);border:1px solid #315343;margin:18px 0}
+.flex{display:flex;justify-content:space-between;align-items:center}.num{font-size:42px;font-weight:900;color:var(--green)}.track{height:9px;background:#34424a;border-radius:9px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:var(--green);transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#10171b;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:17px}.stat small{color:var(--muted)}
+.btn{width:100%;padding:16px;border:0;border-radius:15px;background:var(--green);color:#07150c;font-weight:900;font-size:17px;margin-top:12px;cursor:pointer}.btn:active{transform:scale(.99)}.outline{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:10px 0;border-radius:10px}.day.active{border:2px solid var(--green);color:white}.day.done{background:#153b2a;color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}.item{display:flex;align-items:center;gap:12px}.icon{width:48px;height:48px;display:grid;place-items:center;background:var(--card2);border-radius:13px;font-size:24px}.item h3{margin:0 0 4px;font-size:16px}.item p{margin:0;font-size:13px}.tag{margin-right:auto;font-size:12px;color:var(--green)}
+.screen{display:none}.screen.show{display:block}.session{background:#11181d;border:1px solid var(--line);padding:20px;border-radius:18px;text-align:center;margin:14px 0}.clock{font-size:54px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}.session h2{margin-bottom:8px}.session p{margin:5px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#10171bee;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));z-index:5}.nav{flex:1;max-width:170px;border:0;border-radius:12px;padding:12px;background:transparent;color:var(--muted);font-weight:700}.nav.sel{background:var(--card2);color:var(--green)}.tiny{font-size:12px}.warning{color:var(--orange);font-size:12px}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">FIT30 <span style="color:white">TRAINING</span></div><div class="chip">برنامه ۳۰ روزه</div></div>
+<section id="home" class="screen show">
+<h1>هر روز قوی‌تر شو 💪</h1><p>تمرین کوتاه و پیوسته با تردمیل و دمبل سبک؛ برنامه‌ای ساده برای ساختن عادت ورزشی.</p>
+<div class="hero"><div class="flex"><span>روز تمرین <b id="today">۱</b> از ۳۰</span><span class="chip" id="percent">۰٪</span></div><div class="num" id="done">۰</div><div>روز تکمیل‌شده</div><div class="track"><div class="fill" id="progress"></div></div><div class="stats"><div class="stat"><b>۱۰ دقیقه</b><small>تمرین ترکیبی</small></div><div class="stat"><b>۵ حرکت</b><small>دمبل سبک</small></div><div class="stat"><b>۳۰ روز</b><small>مسیر هدف</small></div></div><button class="btn" onclick="begin()">▶ شروع تمرین امروز</button></div>
+<div class="head"><h2>تقویم برنامه</h2><span class="chip" id="count">۰/۳۰</span></div><div class="calendar" id="calendar"></div>
+<div class="head"><h2>جلسه امروز</h2><span class="chip">مبتدی</span></div>
+<div class="card item"><div class="icon">🏃</div><div><h3>تردمیل + دمبل سبک</h3><p>۱۰ دقیقه راه رفتن آرام با حرکات کنترل‌شده دست</p></div></div>
+<div class="card item"><div class="icon">💪</div><div><h3>جلو بازو تناوبی</h3><p>۴۵ ثانیه · دمبل سبک، دست‌ها یکی‌یکی</p></div></div>
+<div class="card item"><div class="icon">🥊</div><div><h3>پرس رو به جلو / مشت آرام</h3><p>۴۵ ثانیه · بدون قفل کردن آرنج</p></div></div>
+<div class="card item"><div class="icon">🔁</div><div><h3>جلو بازو چکشی</h3><p>۴۵ ثانیه · مچ در وضعیت خنثی</p></div></div>
+<div class="card item"><div class="icon">🦾</div><div><h3>حرکت دست کنترل‌شده</h3><p>۴۵ ثانیه · دامنه کوتاه و بدون تاب خوردن</p></div></div>
+<div class="card item"><div class="icon">🧘</div><div><h3>راه رفتن آرام و ریکاوری</h3><p>باقی زمان · نفس منظم و قدم ثابت</p></div></div>
+<p class="warning">برای دمبل‌زدن هنگام راه رفتن، سرعت کم و وزنه بسیار سبک انتخاب کن؛ اگر تعادل یا فرم راه رفتن مختل شد، دمبل را کنار بگذار. از حرکات بالای سر و نشر جانب روی تسمه متحرک پرهیز کن.</p>
+</section>
+<section id="train" class="screen">
+<h1>جلسه تمرین</h1><p id="phase">آماده‌سازی · تردمیل آرام</p>
+<div class="session"><div class="chip" id="step">مرحله ۱ از ۵</div><h2 id="move">راه رفتن آرام</h2><p id="instruction">سرعت کم، قدم‌های کوتاه و ثابت</p><div class="clock" id="clock">02:00</div><div class="controls"><button class="btn" onclick="toggle()">▶ شروع / توقف</button><button class="btn outline" onclick="next()">مرحله بعد ←</button></div><button class="btn outline" onclick="reset()">↻ از ابتدا</button></div>
+<div class="card"><h2>جلسه ۱۰ دقیقه‌ای</h2><p>۲ دقیقه گرم‌کردن · ۴ دقیقه حرکات دمبل سبک · ۲ دقیقه تردمیل آرام · ۲ دقیقه سردکردن</p></div><button class="btn" onclick="finish()">✓ تکمیل تمرین امروز</button>
+</section>
+<section id="progressPage" class="screen"><h1>پیشرفت من</h1><div class="hero"><div class="num" id="pdone">۰/۳۰</div><p>روزهای تمرین تکمیل‌شده</p><div class="track"><div class="fill" id="pbar"></div></div></div><div class="card"><h2>اصل برنامه</h2><p>هفته اول یادگیری و سبک؛ هفته دوم افزایش آرام زمان حرکت؛ هفته سوم تثبیت؛ هفته چهارم حفظ فرم و استمرار. روزهای ۷، ۱۴، ۲۱ و ۲۸ سبک یا استراحت.</p></div></section>
+</main><div class="bottom"><button class="nav sel" onclick="tab('home',this)">⌂ خانه</button><button class="nav" onclick="tab('train',this)">▶ تمرین</button><button class="nav" onclick="tab('progressPage',this)">▥ پیشرفت</button></div>
+<script>
+let day=+(localStorage.fit30day||1),done=JSON.parse(localStorage.fit30done||'[]'),idx=0,remaining=120,run=null;
+let phases=[['گرم‌کردن تردمیل','راه رفتن آرام، بدون دمبل',120],['جلو بازو تناوبی','دمبل سبک؛ دست‌ها یکی‌یکی، سرعت کم',60],['پرس آرام رو به جلو','حرکت کوتاه و کنترل‌شده؛ آرنج قفل نشود',60],['جلو بازو چکشی','مچ خنثی، بدون تاب دادن بدن',60],['تردمیل و سردکردن','دمبل را کنار بگذار و آرام راه برو',300]];
+const f=n=>n.toLocaleString('fa-IR');
+function render(){document.getElementById('today').textContent=f(day);let pct=Math.round(done.length/30*100);document.getElementById('percent').textContent=f(pct)+'٪';document.getElementById('done').textContent=f(done.length);document.getElementById('progress').style.width=pct+'%';document.getElementById('count').textContent=f(done.length)+'/۳۰';document.getElementById('pdone').textContent=f(done.length)+'/۳۰';document.getElementById('pbar').style.width=pct+'%';let c=document.getElementById('calendar');c.innerHTML='';for(let i=1;i<=30;i++){let b=document.createElement('button');b.className='day '+(done.includes(i)?'done ':'')+(i===day?'active':'');b.textContent=f(i);b.onclick=()=>{day=i;localStorage.fit30day=day;render()};c.appendChild(b)}}
+function tab(id,b){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}
+function begin(){tab('train',document.querySelectorAll('.nav')[1]);idx=0;remaining=phases[0][2];show()}
+function show(){document.getElementById('step').textContent='مرحله '+f(idx+1)+' از '+f(phases.length);document.getElementById('move').textContent=phases[idx][0];document.getElementById('instruction').textContent=phases[idx][1];clock()}
+function clock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function toggle(){if(run){clearInterval(run);run=null}else{run=setInterval(()=>{remaining--;clock();if(remaining<=0){clearInterval(run);run=null;alert('این مرحله تمام شد؛ برای مرحله بعد بزن.')}},1000)}}
+function next(){if(run){clearInterval(run);run=null}idx=(idx+1)%phases.length;remaining=phases[idx][2];show()}
+function reset(){if(run)clearInterval(run);run=null;idx=0;remaining=phases[0][2];show()}
+function finish(){if(!done.includes(day))done.push(day);localStorage.fit30done=JSON.stringify(done);day=Math.min(30,day+1);localStorage.fit30day=day;render();tab('home',document.querySelectorAll('.nav')[0]);alert('تمرین امروز ثبت شد! آفرین 🌟')}
+render();
+</script></body></html>
